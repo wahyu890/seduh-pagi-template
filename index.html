@@ -269,7 +269,7 @@
           </details>
           <details>
             <summary>Pembayaran apa saja yang diterima?</summary>
-            <p>Tunai, transfer, dan QRIS. Detail pembayaran dikonfirmasi melalui WhatsApp.</p>
+            <p>QRIS atau cash saat pesanan diantar. Pilihan pembayaran dapat dipilih di keranjang dan dikonfirmasi melalui WhatsApp.</p>
           </details>
           <details>
             <summary>Apakah bisa reservasi tempat?</summary>
@@ -330,8 +330,30 @@
         <span>Total</span>
         <strong id="cart-grand-total">Rp0</strong>
       </div>
+      <fieldset class="payment-options">
+        <legend>Metode pembayaran</legend>
+        <label class="payment-option">
+          <input type="radio" name="payment-method" value="qris" checked>
+          <span><strong>QRIS</strong><small>Scan, bayar, lalu kirim bukti ke WhatsApp</small></span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment-method" value="cash">
+          <span><strong>Cash</strong><small>Bayar tunai saat pesanan diantar</small></span>
+        </label>
+      </fieldset>
+      <div class="payment-panel" id="qris-panel">
+        <img id="qris-image" src="assets/qris-demo.png" alt="QRIS demo Seduh Pagi">
+        <div>
+          <strong id="qris-name">Seduh Pagi (Demo)</strong>
+          <p>Scan QRIS sesuai total pesanan. Setelah membayar, kirim pesanan dan bukti pembayaran melalui WhatsApp.</p>
+        </div>
+      </div>
+      <div class="payment-panel cash-panel" id="cash-panel" hidden>
+        <strong>Cash saat pesanan diantar</strong>
+        <p>Siapkan uang tunai sesuai total. Ongkir dan alamat pengantaran dikonfirmasi melalui WhatsApp.</p>
+      </div>
       <button class="button button-whatsapp checkout-button" id="checkout-button" type="button">Kirim Pesanan ke WhatsApp</button>
-      <p class="cart-note">Pembayaran dan waktu pengambilan dikonfirmasi melalui chat.</p>
+      <p class="cart-note" id="cart-note">Pembayaran QRIS diverifikasi manual melalui chat.</p>
     </div>
   </div>
 

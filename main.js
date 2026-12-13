@@ -11,6 +11,12 @@ const cartDrawer = document.querySelector("#cart-drawer");
 const cartItems = document.querySelector("#cart-items");
 const cartGrandTotal = document.querySelector("#cart-grand-total");
 const checkoutButton = document.querySelector("#checkout-button");
+const paymentInputs = document.querySelectorAll('input[name="payment-method"]');
+const qrisPanel = document.querySelector("#qris-panel");
+const cashPanel = document.querySelector("#cash-panel");
+const qrisImage = document.querySelector("#qris-image");
+const qrisName = document.querySelector("#qris-name");
+const cartNote = document.querySelector("#cart-note");
 const menuToggle = document.querySelector("#menu-toggle");
 const sidebar = document.querySelector("#sidebar");
 const sidebarOverlay = document.querySelector("#sidebar-overlay");
@@ -144,20 +150,43 @@ cartDrawer.addEventListener("click", (event) => {
   if (event.target === cartDrawer) closeCart();
 });
 
+function selectedPayment() {
+  return document.querySelector('input[name="payment-method"]:checked')?.value || "qris";
+}
+
+function renderPayment() {
+  const payment = selectedPayment();
+  const isQris = payment === "qris";
+  qrisPanel.hidden = !isQris;
+  cashPanel.hidden = isQris;
+  cartNote.textContent = isQris
+    ? "Pembayaran QRIS diverifikasi manual melalui chat."
+    : "Bayar tunai saat pesanan diantar. Ongkir dikonfirmasi melalui chat.";
+}
+
+paymentInputs.forEach((input) => input.addEventListener("change", renderPayment));
+
 checkoutButton.addEventListener("click", () => {
   const { total } = cartSummary();
   const lines = [...cart.entries()].map(([id, quantity]) => {
     const item = config.menu.find((menuItem) => menuItem.id === id);
     return `- ${item.name} x${quantity} = ${rupiah.format(item.price * quantity)}`;
   });
+  const payment = selectedPayment();
+  const paymentLabel = payment === "qris" ? "QRIS" : (config.payment?.cashLabel || "Cash saat pesanan diantar");
+  const paymentNote = payment === "qris"
+    ? "Saya akan mengirim bukti pembayaran QRIS di chat ini."
+    : "Saya akan membayar tunai saat pesanan diantar.";
   const message = [
     `Halo ${config.businessName}, saya mau pesan:`,
     ...lines,
     "",
     `Total: ${rupiah.format(total)}`,
+    `Pembayaran: ${paymentLabel}`,
+    paymentNote,
     "",
     "Nama:",
-    "Alamat/ambil di tempat:",
+    "Alamat pengantaran:",
     "Catatan:"
   ].join("\n");
   const url = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -219,6 +248,9 @@ document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
   link.href = `https://wa.me/${config.whatsappNumber}?text=${message}`;
 });
 
+if (config.payment?.qrisImage) qrisImage.src = config.payment.qrisImage;
+if (config.payment?.qrisName) qrisName.textContent = config.payment.qrisName;
 renderFilters();
 renderMenu();
 renderCart();
+renderPayment();

@@ -3,6 +3,11 @@ window.SITE_CONFIG = {
   businessName: "Seduh Pagi",
   whatsappNumber: "6281234567890",
   currency: "IDR",
+  payment: {
+    qrisImage: "assets/qris-demo.png",
+    qrisName: "Seduh Pagi (Demo)",
+    cashLabel: "Cash saat pesanan diantar"
+  },
   menu: [
     { id: "kopi-susu-pagi", name: "Kopi Susu Pagi", description: "Espresso, susu segar, gula aren", price: 18000, category: "Kopi", badge: "Best Seller" },
     { id: "cafe-latte", name: "Cafe Latte", description: "Double shot, susu steamed lembut", price: 22000, category: "Kopi" },
